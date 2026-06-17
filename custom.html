@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAIROS ATHLETICS 互動式球衣配色模擬器。自選籃球服、棒球服或排球服，即時搭配顏色與號碼，設計專屬球隊戰袍。">
+  <title>互動球衣配色模擬器 | KAIROS ATHLETICS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Specific styles for the interactive visualizer workspace */
+    .builder-layout {
+      margin-top: 40px;
+    }
+    
+    .builder-canvas {
+      width: 100%;
+      height: 450px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+    
+    /* Interactive parts classes inside the SVGs */
+    .jersey-body {
+      transition: fill 0.3s ease;
+    }
+    .jersey-collar {
+      transition: fill 0.3s ease;
+    }
+    .jersey-trim {
+      transition: fill 0.3s ease;
+    }
+    .jersey-panels {
+      transition: fill 0.3s ease;
+    }
+    .jersey-number-text {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      fill: #ffffff;
+      text-anchor: middle;
+      user-select: none;
+    }
+
+    .selector-btn-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .part-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+
+    .part-btn.active {
+      border-color: var(--primary-neon);
+      color: var(--primary-neon);
+      background: rgba(0, 240, 255, 0.05);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
+    }
+
+    /* Modal dialog */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    
+    .modal-box {
+      width: 90%;
+      max-width: 500px;
+      padding: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-neon);
+      text-align: center;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.5);
+    }
+    
+    .modal-title {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: var(--primary-neon);
+    }
+    
+    .modal-close {
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo.png" alt="KAIROS Logo" class="logo-img">
+        <span class="logo-text">KAIROS<span>.</span></span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">品牌首頁</a>
+        <a href="products.html" class="nav-link">團體商品</a>
+        <a href="custom.html" class="nav-link active">客製球衣</a>
+        <a href="order.html" class="nav-link">訂購與尺寸</a>
+        <a href="fabrics.html" class="nav-link">科技材質</a>
+      </nav>
+
+      <button class="header-cta" onclick="window.location.href='custom.html'">立即訂製</button>
+      
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: left; margin-bottom: 10px;">
+      <span class="section-tag">D-LAB Customizer</span>
+      <h1 class="section-title">球衣配色模擬器</h1>
+      <p style="color: var(--text-muted);">選擇運動類別，隨心調配胸前號碼與各部件的專屬色彩，創造引領全場的隊伍風格。</p>
+    </div>
+
+    <!-- Workspace -->
+    <div class="custom-workspace">
+      <!-- Left side: Interactive Visualizer -->
+      <div class="builder-visualizer">
+        <div class="builder-sports-tabs">
+          <div class="sport-tab active" data-sport="basketball">籃球服</div>
+          <div class="sport-tab" data-sport="baseball">棒球衫</div>
+          <div class="sport-tab" data-sport="volleyball">排球服</div>
+        </div>
+
+        <div class="builder-canvas">
+          <!-- Basketball Jersey SVG -->
+          <svg id="svg-basketball" class="jersey-svg-container" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background shadow -->
+            <ellipse cx="200" cy="410" rx="90" ry="12" fill="rgba(0,0,0,0.4)" />
+            <!-- Main Jersey Body -->
+            <path class="jersey-body" d="M120,80 C130,50 150,55 160,85 C175,70 225,70 240,85 C250,55 270,50 280,80 L290,160 C290,180 260,185 270,160 L275,115 C275,115 272,110 265,120 C255,140 255,380 255,380 L145,380 C145,380 145,140 135,120 C128,110 125,115 125,115 L130,160 C140,185 110,180 110,160 Z" fill="#0c1020" />
+            <!-- Side Panels -->
+            <path class="jersey-panels" d="M135,140 L145,150 L145,380 L135,380 Z M265,140 L255,150 L255,380 L265,380 Z" fill="#00f0ff" />
+            <!-- Collar Ribbing -->
+            <path class="jersey-collar" d="M160,85 C175,110 225,110 240,85 C230,75 220,78 200,78 C180,78 170,75 160,85 Z" fill="#ab26ff" />
+            <!-- Arm Trim Left & Right -->
+            <path class="jersey-trim" d="M120,80 C125,100 127,110 125,115 L129,115 C132,105 130,90 120,80 Z M280,80 C275,100 273,110 275,115 L271,115 C268,105 270,90 280,80 Z" fill="#ab26ff" />
+            <!-- Number Display -->
+            <text x="200" y="240" font-size="75" class="jersey-number-text" id="num-display-bb">88</text>
+            <!-- Logo placement mockup -->
+            <path d="M165,140 L175,145 L170,150 Z" fill="#00f0ff" />
+            <line x1="162" y1="145" x2="178" y2="145" stroke="#00f0ff" stroke-width="1.5" />
+          </svg>
+
+          <!-- Baseball Jersey SVG (hidden initially) -->
+          <svg id="svg-baseball" class="jersey-svg-container" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <ellipse cx="200" cy="410" rx="95" ry="12" fill="rgba(0,0,0,0.4)" />
+            <!-- Main Baseball Jersey -->
+            <path class="jersey-body" d="M140,80 C140,80 170,68 200,68 C230,68 260,80 260,80 L320,130 L295,160 L268,135 L268,380 L132,380 L132,135 L105,160 L80,130 Z" fill="#1b1c22" />
+            <!-- V-neck placket outline & collar -->
+            <path class="jersey-collar" d="M140,80 C150,90 175,120 200,120 C225,120 250,90 260,80 L256,76 C248,85 225,114 200,114 C175,114 152,85 144,76 Z" fill="#ab26ff" />
+            <!-- Sleeve edge trims -->
+            <path class="jersey-trim" d="M305,120 L320,130 L295,160 L285,148 Z M95,120 L80,130 L105,160 L115,148 Z" fill="#00f0ff" />
+            <!-- Vertical Pinstripe mock panel lines -->
+            <path class="jersey-panels" d="M170,140 L170,380 M230,140 L230,380 M200,135 L200,380" stroke="rgba(0,240,255,0.4)" stroke-width="2" stroke-dasharray="8,8" />
+            <!-- Buttons -->
+            <circle cx="200" cy="150" r="4" fill="#eee" />
+            <circle cx="200" cy="200" r="4" fill="#eee" />
+            <circle cx="200" cy="300" r="4" fill="#eee" />
+            <circle cx="200" cy="350" r="4" fill="#eee" />
+            <!-- Number -->
+            <text x="200" y="270" font-size="70" class="jersey-number-text" id="num-display-bs">07</text>
+          </svg>
+
+          <!-- Volleyball Jersey SVG (hidden initially) -->
+          <svg id="svg-volleyball" class="jersey-svg-container" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <ellipse cx="200" cy="410" rx="90" ry="12" fill="rgba(0,0,0,0.4)" />
+            <!-- Volleyball fitted top -->
+            <path class="jersey-body" d="M130,80 C150,68 180,68 200,68 C220,68 250,80 270,80 L300,135 L272,150 L260,135 L260,380 L140,380 L140,135 L128,150 L100,135 Z" fill="#0f071f" />
+            <!-- Sleek geometrical side panels -->
+            <path class="jersey-panels" d="M140,180 L160,200 L160,330 L140,350 Z M260,180 L240,200 L240,330 L260,350 Z" fill="#ab26ff" />
+            <!-- Collar Rib -->
+            <path class="jersey-collar" d="M165,74 C180,84 220,84 235,74 C242,78 245,83 235,90 C220,96 180,96 165,90 C155,83 158,78 165,74 Z" fill="#00f0ff" />
+            <!-- Sleeve trim edges -->
+            <path class="jersey-trim" d="M290,132 L300,135 L272,150 L266,144 Z M110,132 L100,135 L128,150 L134,144 Z" fill="#00f0ff" />
+            <!-- Number -->
+            <text x="200" y="240" font-size="75" class="jersey-number-text" id="num-display-vb">10</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right side: Controls Panel -->
+      <div class="builder-controls">
+        <div class="control-section">
+          <h3 class="control-title">1. 選擇編輯部件</h3>
+          <div class="selector-btn-group">
+            <button class="part-btn active" data-part="body">衣服主體</button>
+            <button class="part-btn" data-part="collar">領口滾邊</button>
+            <button class="part-btn" data-part="trim">袖口剪裁</button>
+            <button class="part-btn" data-part="panels">側邊幾何</button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h3 class="control-title">2. 選擇色彩</h3>
+          <div class="color-picker-grid">
+            <button class="builder-color-btn" data-color="#0c1020" style="background: #0c1020;"></button>
+            <button class="builder-color-btn" data-color="#00f0ff" style="background: #00f0ff;"></button>
+            <button class="builder-color-btn" data-color="#ab26ff" style="background: #ab26ff;"></button>
+            <button class="builder-color-btn" data-color="#ff2a2a" style="background: #ff2a2a;"></button>
+            <button class="builder-color-btn" data-color="#00e676" style="background: #00e676;"></button>
+            <button class="builder-color-btn" data-color="#ff9100" style="background: #ff9100;"></button>
+            <button class="builder-color-btn" data-color="#eeeeee" style="background: #eeeeee;"></button>
+            <button class="builder-color-btn" data-color="#78909c" style="background: #78909c;"></button>
+            <button class="builder-color-btn" data-color="#ffd54f" style="background: #ffd54f;"></button>
+            <button class="builder-color-btn" data-color="#d81b60" style="background: #d81b60;"></button>
+            <button class="builder-color-btn" data-color="#1b1c22" style="background: #1b1c22;"></button>
+            <button class="builder-color-btn" data-color="#0f071f" style="background: #0f071f;"></button>
+          </div>
+        </div>
+
+        <div class="control-section">
+          <h3 class="control-title">3. 客製號碼與字型</h3>
+          <div class="number-input-group">
+            <label for="jerseyNumberInput" style="font-weight: 500;">背號 (0-99)：</label>
+            <input type="text" id="jerseyNumberInput" class="jersey-number-field" maxlength="2" value="88">
+          </div>
+        </div>
+
+        <div class="control-section" style="margin-bottom: 0;">
+          <h3 class="control-title">設計摘要</h3>
+          <div style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.9rem;">
+            <p id="summary-sport">運動款式：籃球服 (雙面全昇華)</p>
+            <p id="summary-price" style="margin-top: 6px; font-weight: 700; color: var(--primary-neon);">預估單件：NT$ 980 起 (基本量20件)</p>
+          </div>
+          <button class="btn-primary save-config-btn" id="saveConfigBtn">儲存我的設計配置</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Submit Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <i data-lucide="check-circle" size="64" style="color: var(--primary-neon); margin-bottom: 16px;"></i>
+      <h2 class="modal-title">設計已成功儲存</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px;">您的球衣配色配置已儲存至系統中。專屬校對代碼為：<br><strong style="color: var(--text-light); font-size: 1.1rem;" id="configCode">KAIROS-XXXXX</strong></p>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">我們的設計顧問將依此配置為您做後續尺寸校稿與3D合成。</p>
+      <button class="btn-primary modal-close" onclick="closeModal()">返回編輯</button>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>KAIROS<span>.</span></h3>
+          <p>KAIROS ATHLETICS 專為團隊榮譽而生。以頂級科技材質與客製工藝，讓每個隊伍在場上自信展現不凡身姿。</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" size="18"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>服務項目</h4>
+          <ul class="footer-links-list">
+            <li><a href="custom.html">籃球客製球衣</a></li>
+            <li><a href="custom.html">排球客製球衣</a></li>
+            <li><a href="custom.html">棒球客製球衣</a></li>
+            <li><a href="products.html">團體T-Shirt訂製</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>幫助與說明</h4>
+          <ul class="footer-links-list">
+            <li><a href="order.html">訂購流程說明</a></li>
+            <li><a href="order.html#calculator">尺寸量測與計算</a></li>
+            <li><a href="fabrics.html">科技材質介紹</a></li>
+            <li><a href="order.html#faq">常見問題集</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>聯絡資訊</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" size="18"></i>
+            <span>100 台北市中正區忠孝西路一段80號12樓</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="clock" size="18"></i>
+            <span>週一 ～ 週五 10:00 - 19:00</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" size="18"></i>
+            <span>service@kairosathletics.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" size="18"></i>
+            <span>02-2345-6789</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>Copyright © 2026 KAIROS ATHLETICS. All rights reserved.</div>
+        <div>Design & Development by Antigravity AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Scroll header background change
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('global-header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+      mobileToggle.classList.toggle('active');
+    });
+
+    // Interactive customizer state
+    let activeSport = 'basketball';
+    let activePart = 'body';
+    
+    // Part colors state
+    const designConfig = {
+      basketball: { body: '#0c1020', collar: '#ab26ff', trim: '#ab26ff', panels: '#00f0ff', number: '88' },
+      baseball: { body: '#1b1c22', collar: '#ab26ff', trim: '#00f0ff', panels: 'rgba(0,240,255,0.4)', number: '07' },
+      volleyball: { body: '#0f071f', collar: '#00f0ff', trim: '#00f0ff', panels: '#ab26ff', number: '10' }
+    };
+
+    // DOM selectors
+    const sportTabs = document.querySelectorAll('.sport-tab');
+    const partBtns = document.querySelectorAll('.part-btn');
+    const colorBtns = document.querySelectorAll('.builder-color-btn');
+    const numberInput = document.getElementById('jerseyNumberInput');
+    const saveBtn = document.getElementById('saveConfigBtn');
+    const successModal = document.getElementById('successModal');
+    const configCode = document.getElementById('configCode');
+    const summarySportText = document.getElementById('summary-sport');
+    const summaryPriceText = document.getElementById('summary-price');
+
+    // SVGs
+    const svgBasketball = document.getElementById('svg-basketball');
+    const svgBaseball = document.getElementById('svg-baseball');
+    const svgVolleyball = document.getElementById('svg-volleyball');
+
+    // Switch Sport Tab
+    sportTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        sportTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        activeSport = tab.getAttribute('data-sport');
+        
+        // Toggle SVGs
+        svgBasketball.style.display = activeSport === 'basketball' ? 'block' : 'none';
+        svgBaseball.style.display = activeSport === 'baseball' ? 'block' : 'none';
+        svgVolleyball.style.display = activeSport === 'volleyball' ? 'block' : 'none';
+
+        // Update Summary Text
+        if (activeSport === 'basketball') {
+          summarySportText.textContent = "運動款式：籃球服 (雙面全昇華)";
+          summaryPriceText.textContent = "預估單件：NT$ 980 起 (基本量20件)";
+        } else if (activeSport === 'baseball') {
+          summarySportText.textContent = "運動款式：經典半開式棒球衫";
+          summaryPriceText.textContent = "預估單件：NT$ 1,180 起 (基本量20件)";
+        } else {
+          summarySportText.textContent = "運動款式：合身排球機能服";
+          summaryPriceText.textContent = "預估單件：NT$ 950 起 (基本量20件)";
+        }
+
+        // Set control inputs based on configuration
+        numberInput.value = designConfig[activeSport].number;
+        updateColorsGridActive();
+      });
+    });
+
+    // Switch active component parts
+    partBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        partBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePart = btn.getAttribute('data-part');
+        updateColorsGridActive();
+      });
+    });
+
+    // Update active visual on color picker buttons
+    function updateColorsGridActive() {
+      const currentVal = designConfig[activeSport][activePart];
+      colorBtns.forEach(btn => {
+        const color = btn.getAttribute('data-color');
+        if (color === currentVal) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Apply color to target part of active SVG
+    colorBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const color = btn.getAttribute('data-color');
+        designConfig[activeSport][activePart] = color;
+        
+        // Update color btn state
+        colorBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Apply color dynamically to SVG elements
+        const activeSVG = document.getElementById(`svg-${activeSport}`);
+        const element = activeSVG.querySelector(`.jersey-${activePart}`);
+        if (element) {
+          if (activePart === 'panels' && activeSport === 'baseball') {
+            element.setAttribute('stroke', color);
+          } else {
+            element.setAttribute('fill', color);
+          }
+        }
+      });
+    });
+
+    // Change Jersey Custom Number dynamically
+    numberInput.addEventListener('input', () => {
+      const cleanVal = numberInput.value.replace(/[^0-9]/g, '');
+      numberInput.value = cleanVal;
+      designConfig[activeSport].number = cleanVal;
+      
+      // Update text in active SVGs
+      document.getElementById('num-display-bb').textContent = cleanVal;
+      document.getElementById('num-display-bs').textContent = cleanVal;
+      document.getElementById('num-display-vb').textContent = cleanVal;
+    });
+
+    // Submit Config Modal
+    saveBtn.addEventListener('click', () => {
+      const randomCode = 'KAIROS-' + Math.floor(10000 + Math.random() * 90000);
+      configCode.textContent = randomCode;
+      successModal.style.display = 'flex';
+    });
+
+    function closeModal() {
+      successModal.style.display = 'none';
+    }
+
+    // Initial Active color configurations highlight
+    updateColorsGridActive();
+  </script>
+</body>
+</html>

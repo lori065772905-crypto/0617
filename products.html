@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAIROS ATHLETICS - 團體服飾與運動裝備目錄。為您的團隊提供T-Shirt、棒球衫、運動套裝與配件的客製化訂製。">
+  <title>團體商品目錄 | KAIROS ATHLETICS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Inline styles for custom grid drawings in place of plain images */
+    .color-swatch-display {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    /* Dynamic product SVG background gradients */
+    .product-svg-art {
+      width: 120px;
+      height: 120px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.3));
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-svg-art {
+      transform: scale(1.1) rotate(2deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo.png" alt="KAIROS Logo" class="logo-img">
+        <span class="logo-text">KAIROS<span>.</span></span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">品牌首頁</a>
+        <a href="products.html" class="nav-link active">團體商品</a>
+        <a href="custom.html" class="nav-link">客製球衣</a>
+        <a href="order.html" class="nav-link">訂購與尺寸</a>
+        <a href="fabrics.html" class="nav-link">科技材質</a>
+      </nav>
+
+      <button class="header-cta" onclick="window.location.href='custom.html'">立即訂製</button>
+      
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+      <span class="section-tag">Premium Catalog</span>
+      <h1 class="section-title">團體商品項目</h1>
+      <p style="color: var(--text-muted);">為您的球隊與團體精選的高規格訓練服、熱身裝與賽事戰術配件。</p>
+    </div>
+
+    <!-- Catalog Layout -->
+    <div class="catalog-layout">
+      <!-- Sidebar Filters -->
+      <aside class="sidebar-filters">
+        <div class="filter-group">
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜尋商品名稱...">
+            <i data-lucide="search" size="18"></i>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">商品類別</h3>
+          <label class="checkbox-label">
+            <input type="checkbox" class="category-filter" value="Tops" checked> 上衣類
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="category-filter" value="Bottoms" checked> 下著/套裝
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="category-filter" value="Accessories" checked> 配件包袋
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">服飾款式</h3>
+          <label class="checkbox-label">
+            <input type="checkbox" class="tag-filter" value="men"> 男款
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="tag-filter" value="women"> 女款
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="tag-filter" value="reversible"> 雙面穿
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" class="tag-filter" value="single"> 單面穿
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <h3 class="filter-title">顏色篩選</h3>
+          <div class="color-palette">
+            <div class="color-option" data-color="black" style="background: #111;" title="黑色"></div>
+            <div class="color-option" data-color="white" style="background: #eee;" title="白色"></div>
+            <div class="color-option" data-color="red" style="background: #ff2a2a;" title="紅色"></div>
+            <div class="color-option" data-color="blue" style="background: #0072ff;" title="藍色"></div>
+            <div class="color-option" data-color="green" style="background: #00e676;" title="綠色"></div>
+            <div class="color-option" data-color="purple" style="background: #ab26ff;" title="紫色"></div>
+            <div class="color-option" data-color="orange" style="background: #ff9100;" title="橘色"></div>
+            <div class="color-option" data-color="gray" style="background: #78909c;" title="灰色"></div>
+          </div>
+        </div>
+
+        <button class="btn-secondary" id="resetFilters" style="width: 100%; padding: 8px;">重設篩選條件</button>
+      </aside>
+
+      <!-- Products Grid -->
+      <section>
+        <div class="catalog-header">
+          <span class="catalog-count" id="productCount">顯示 12 項商品中的 12 項</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="default">預設排序</option>
+            <option value="price-asc">價格：低到高</option>
+            <option value="price-desc">價格：高到低</option>
+          </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Dynamic rendering via JS -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>KAIROS<span>.</span></h3>
+          <p>KAIROS ATHLETICS 專為團隊榮譽而生。以頂級科技材質與客製工藝，讓每個隊伍在場上自信展現不凡身姿。</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" size="18"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>服務項目</h4>
+          <ul class="footer-links-list">
+            <li><a href="custom.html">籃球客製球衣</a></li>
+            <li><a href="custom.html">排球客製球衣</a></li>
+            <li><a href="custom.html">棒球客製球衣</a></li>
+            <li><a href="products.html">團體T-Shirt訂製</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>幫助與說明</h4>
+          <ul class="footer-links-list">
+            <li><a href="order.html">訂購流程說明</a></li>
+            <li><a href="order.html#calculator">尺寸量測與計算</a></li>
+            <li><a href="fabrics.html">科技材質介紹</a></li>
+            <li><a href="order.html#faq">常見問題集</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>聯絡資訊</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" size="18"></i>
+            <span>100 台北市中正區忠孝西路一段80號12樓</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="clock" size="18"></i>
+            <span>週一 ～ 週五 10:00 - 19:00</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" size="18"></i>
+            <span>service@kairosathletics.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" size="18"></i>
+            <span>02-2345-6789</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>Copyright © 2026 KAIROS ATHLETICS. All rights reserved.</div>
+        <div>Design & Development by Antigravity AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Scroll header background change
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('global-header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+      mobileToggle.classList.toggle('active');
+    });
+
+    // Product Database
+    const products = [
+      {
+        id: 1,
+        name: "AeroCool 7.0oz 水洗棉短T",
+        price: 750,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["black", "white", "orange"],
+        colorHex: ["#111111", "#eeeeee", "#ff9100"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L55,45 L45,48 L45,100 L15,100 L15,48 L5,45 L10,30 L25,20 Z" fill="url(#grad1)"/>`
+      },
+      {
+        id: 2,
+        name: "ProStretch 6.2oz 精梳棉短T",
+        price: 550,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["white", "black", "gray"],
+        colorHex: ["#eeeeee", "#111111", "#78909c"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L55,45 L45,48 L45,100 L15,100 L15,48 L5,45 L10,30 L25,20 Z" fill="url(#grad2)"/>`
+      },
+      {
+        id: 3,
+        name: "IceKnit 冰感快乾棉短T",
+        price: 890,
+        category: "Tops",
+        tags: ["men", "single"],
+        colors: ["blue", "green", "white"],
+        colorHex: ["#0072ff", "#00e676", "#eeeeee"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L55,45 L45,48 L45,100 L15,100 L15,48 L5,45 L10,30 L25,20 Z" fill="url(#grad3)"/>`
+      },
+      {
+        id: 4,
+        name: "FlexFit 冰感落肩寬版短T",
+        price: 890,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["gray", "black", "orange"],
+        colorHex: ["#78909c", "#111111", "#ff9100"],
+        svgPath: `<path d="M15,40 L35,20 L55,30 L60,50 L48,52 L48,100 L12,100 L12,52 L0,50 L5,30 L25,20 Z" fill="url(#grad4)"/>`
+      },
+      {
+        id: 5,
+        name: "VibeWeave 羅紋落肩機能短T",
+        price: 890,
+        category: "Tops",
+        tags: ["men", "single"],
+        colors: ["green", "black", "white"],
+        colorHex: ["#00e676", "#111111", "#eeeeee"],
+        svgPath: `<path d="M15,40 L35,20 L55,30 L60,50 L48,52 L48,100 L12,100 L12,52 L0,50 L5,30 L25,20 Z" fill="url(#grad5)"/>`
+      },
+      {
+        id: 6,
+        name: "Classic 休閒棒球衫",
+        price: 790,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["black", "white", "red"],
+        colorHex: ["#111111", "#eeeeee", "#ff2a2a"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L58,52 L45,55 L45,100 L15,100 L15,55 L2,52 L10,30 Z" fill="url(#grad6)"/>`
+      },
+      {
+        id: 7,
+        name: "AeroCool 冰感快乾棉短褲",
+        price: 550,
+        category: "Bottoms",
+        tags: ["men", "women", "single"],
+        colors: ["black", "blue", "gray"],
+        colorHex: ["#111111", "#0072ff", "#78909c"],
+        svgPath: `<path d="M15,10 L45,10 L50,75 L32,75 L30,45 L28,45 L26,75 L10,75 Z" fill="url(#grad7)"/>`
+      },
+      {
+        id: 8,
+        name: "Retro 丹寧水洗老帽",
+        price: 550,
+        category: "Accessories",
+        tags: ["men", "women", "single"],
+        colors: ["blue", "black", "red"],
+        colorHex: ["#0072ff", "#111111", "#ff2a2a"],
+        svgPath: `<path d="M10,65 C10,25 50,25 50,65 C35,68 15,68 10,65 Z M45,60 C65,60 68,68 50,72 C40,70 42,62 45,60 Z" fill="url(#grad8)"/>`
+      },
+      {
+        id: 9,
+        name: "Aura 歐染漸層T",
+        price: 490,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["purple", "yellow", "orange"],
+        colorHex: ["#ab26ff", "#ffd54f", "#ff9100"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L55,45 L45,48 L45,100 L15,100 L15,48 L5,45 L10,30 L25,20 Z" fill="url(#grad9)"/>`
+      },
+      {
+        id: 10,
+        name: "HydraDry 吸濕排汗T-SHIRT",
+        price: 150,
+        category: "Tops",
+        tags: ["men", "women", "single"],
+        colors: ["white", "blue", "red"],
+        colorHex: ["#eeeeee", "#0072ff", "#ff2a2a"],
+        svgPath: `<path d="M20,40 L35,20 L50,30 L55,45 L45,48 L45,100 L15,100 L15,48 L5,45 L10,30 L25,20 Z" fill="url(#grad10)"/>`
+      },
+      {
+        id: 11,
+        name: "Shield 戰術運動後背包",
+        price: 1980,
+        category: "Accessories",
+        tags: ["men", "single"],
+        colors: ["black", "blue", "gray"],
+        colorHex: ["#111111", "#0072ff", "#78909c"],
+        svgPath: `<path d="M15,20 C15,10 45,10 45,20 L50,85 C50,92 10,92 10,85 Z" fill="url(#grad11)"/>`
+      },
+      {
+        id: 12,
+        name: "Apex 立領運動套裝 - Breakwind",
+        price: 2100,
+        category: "Bottoms",
+        tags: ["men", "women", "reversible"],
+        colors: ["black", "blue", "red"],
+        colorHex: ["#111111", "#0072ff", "#ff2a2a"],
+        svgPath: `<path d="M18,10 L42,10 L46,45 L38,47 L38,95 L32,95 L30,65 L28,65 L26,95 L22,95 L22,47 L14,45 Z" fill="url(#grad12)"/>`
+      }
+    ];
+
+    // SVG Gradients definition for beautiful vector apparel display
+    const svgDefs = `
+      <svg width="0" height="0" style="position: absolute;">
+        <defs>
+          <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ab26ff"/></linearGradient>
+          <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#78909c"/><stop offset="100%" stop-color="#37474f"/></linearGradient>
+          <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0072ff"/><stop offset="100%" stop-color="#00c6ff"/></linearGradient>
+          <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff9100"/><stop offset="100%" stop-color="#ff3d00"/></linearGradient>
+          <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00e676"/><stop offset="100%" stop-color="#00b0ff"/></linearGradient>
+          <linearGradient id="grad6" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff2a2a"/><stop offset="100%" stop-color="#ab26ff"/></linearGradient>
+          <linearGradient id="grad7" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#111111"/><stop offset="100%" stop-color="#424242"/></linearGradient>
+          <linearGradient id="grad8" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d47a1"/><stop offset="100%" stop-color="#1976d2"/></linearGradient>
+          <linearGradient id="grad9" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ab26ff"/><stop offset="100%" stop-color="#ffd54f"/></linearGradient>
+          <linearGradient id="grad10" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#eeeeee"/><stop offset="100%" stop-color="#b0bec5"/></linearGradient>
+          <linearGradient id="grad11" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#212121"/><stop offset="100%" stop-color="#00f0ff"/></linearGradient>
+          <linearGradient id="grad12" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#ab26ff"/></linearGradient>
+        </defs>
+      </svg>
+    `;
+    document.body.insertAdjacentHTML('afterbegin', svgDefs);
+
+    // Selected filters state
+    let selectedColors = [];
+    
+    // DOM Elements
+    const productGrid = document.getElementById('productGrid');
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilters = document.querySelectorAll('.category-filter');
+    const tagFilters = document.querySelectorAll('.tag-filter');
+    const colorOptions = document.querySelectorAll('.color-option');
+    const sortSelect = document.getElementById('sortSelect');
+    const productCount = document.getElementById('productCount');
+    const resetBtn = document.getElementById('resetFilters');
+
+    // Render Products function
+    function renderProducts(filteredProducts) {
+      productGrid.innerHTML = '';
+      
+      if (filteredProducts.length === 0) {
+        productGrid.innerHTML = `
+          <div class="glass-card" style="grid-column: 1/-1; text-align: center; padding: 60px;">
+            <i data-lucide="package-x" size="48" style="color: var(--secondary-neon); margin-bottom: 16px;"></i>
+            <h3 style="font-size: 1.5rem; margin-bottom: 8px;">沒有符合篩選條件的商品</h3>
+            <p style="color: var(--text-muted);">請嘗試調整您的搜尋字詞或篩選條件。</p>
+          </div>
+        `;
+        lucide.createIcons();
+        productCount.textContent = `顯示 0 項商品`;
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+        // Tag labels rendering
+        const displayTag = product.tags.includes('reversible') ? '雙面穿' : '團體客製';
+        
+        // Swatches dynamic rendering
+        const swatchesHTML = product.colors.map((c, idx) => `
+          <span class="swatch" style="background: ${product.colorHex[idx]};" title="${c}"></span>
+        `).join('');
+
+        const productCard = `
+          <div class="product-card">
+            <span class="product-tag">${displayTag}</span>
+            <div class="product-img-wrapper">
+              <svg class="product-svg-art" viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg">
+                ${product.svgPath}
+              </svg>
+            </div>
+            <div class="product-info">
+              <span class="product-category">${product.category === 'Tops' ? '上衣類' : product.category === 'Bottoms' ? '下著/套裝' : '戰術配件'}</span>
+              <h3 class="product-name">${product.name}</h3>
+              <div class="color-swatch-display">
+                ${swatchesHTML}
+              </div>
+              <div class="product-meta" style="margin-top: 16px;">
+                <span class="product-price">NT$ ${product.price.toLocaleString()}</span>
+                <button class="product-btn" onclick="window.location.href='order.html'">詳細訂購</button>
+              </div>
+            </div>
+          </div>
+        `;
+        productGrid.insertAdjacentHTML('beforeend', productCard);
+      });
+
+      productCount.textContent = `顯示 ${filteredProducts.length} 項商品中的 ${filteredProducts.length} 項`;
+    }
+
+    // Apply Filter Logic
+    function applyFilters() {
+      const searchQuery = searchInput.value.toLowerCase().trim();
+      
+      const selectedCategories = Array.from(categoryFilters)
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+
+      const selectedTags = Array.from(tagFilters)
+        .filter(cb => cb.checked)
+        .map(cb => cb.value);
+
+      let filtered = products.filter(product => {
+        // Search Filter
+        const matchesSearch = product.name.toLowerCase().includes(searchQuery);
+        
+        // Category Filter
+        const matchesCategory = selectedCategories.includes(product.category);
+        
+        // Tag Filter
+        const matchesTags = selectedTags.length === 0 || selectedTags.every(t => product.tags.includes(t));
+        
+        // Color Filter
+        const matchesColor = selectedColors.length === 0 || selectedColors.some(c => product.colors.includes(c));
+
+        return matchesSearch && matchesCategory && matchesTags && matchesColor;
+      });
+
+      // Sort logic
+      const sortVal = sortSelect.value;
+      if (sortVal === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortVal === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      renderProducts(filtered);
+    }
+
+    // Event listeners
+    searchInput.addEventListener('input', applyFilters);
+    categoryFilters.forEach(cb => cb.addEventListener('change', applyFilters));
+    tagFilters.forEach(cb => cb.addEventListener('change', applyFilters));
+    sortSelect.addEventListener('change', applyFilters);
+
+    colorOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        const color = opt.getAttribute('data-color');
+        if (selectedColors.includes(color)) {
+          selectedColors = selectedColors.filter(c => c !== color);
+          opt.classList.remove('selected');
+        } else {
+          selectedColors.push(color);
+          opt.classList.add('selected');
+        }
+        applyFilters();
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categoryFilters.forEach(cb => cb.checked = true);
+      tagFilters.forEach(cb => cb.checked = false);
+      colorOptions.forEach(opt => opt.classList.remove('selected'));
+      selectedColors = [];
+      sortSelect.value = 'default';
+      applyFilters();
+    });
+
+    // Initial render
+    applyFilters();
+  </script>
+</body>
+</html>

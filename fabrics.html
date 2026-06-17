@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAIROS ATHLETICS 科技材質實驗室。了解我們研發的 AeroDry、IceKnit、ShieldWeave 及 ZeroGravity 等頂尖機能布料，體驗科技帶來的賽場優勢。">
+  <title>科技材質實驗室 | KAIROS ATHLETICS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Specific styles for fabrics visuals */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 60px;
+      align-items: center;
+    }
+    
+    .lab-visual {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      background: radial-gradient(circle, rgba(171, 38, 255, 0.1) 0%, rgba(0, 0, 0, 0.4) 100%);
+      border: 1px solid var(--border-neon);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .hexagon-backdrop {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.15;
+      background-image: radial-gradient(var(--primary-neon) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    
+    .lab-icon {
+      font-size: 5rem;
+      color: var(--primary-neon);
+      filter: drop-shadow(0 0 20px var(--primary-neon-glow));
+      position: relative;
+      z-index: 10;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo.png" alt="KAIROS Logo" class="logo-img">
+        <span class="logo-text">KAIROS<span>.</span></span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">品牌首頁</a>
+        <a href="products.html" class="nav-link">團體商品</a>
+        <a href="custom.html" class="nav-link">客製球衣</a>
+        <a href="order.html" class="nav-link">訂購與尺寸</a>
+        <a href="fabrics.html" class="nav-link active">科技材質</a>
+      </nav>
+
+      <button class="header-cta" onclick="window.location.href='custom.html'">立即訂製</button>
+      
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: left; margin-bottom: 20px;">
+      <span class="section-tag">KAIROS LAB</span>
+      <h1 class="section-title">科技材質實驗室</h1>
+      <p style="color: var(--text-muted);">頂尖運動員的表現源自布料的每一微米。探索 KAIROS 專利研發的科技材質，如何助您征服賽場。</p>
+    </div>
+
+    <!-- Fabrics Visual and Description Grid -->
+    <div class="lab-grid">
+      <div>
+        <h2 style="font-size: 2rem; margin-bottom: 16px;">布料科技與編織工藝</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">我們的研發團隊與紡織大廠共同開發，對紗線結構進行改性。透過多孔斷面編織法，縮短汗水擴散半徑，提升吸濕與蒸發速度。所有布料均經過耐磨、抗起毛球以及褪色測試，確保在無數次激烈賽事與洗滌後，依然維持全新質感。</p>
+        <p style="color: var(--text-muted);">同時，我們致力於永續發展，75% 的布料採用回收再生聚酯纖維 (Recycled Polyester) 製造，在追求極致機能的同時，也為地球環保盡一份心力。</p>
+      </div>
+      <div class="lab-visual">
+        <div class="hexagon-backdrop"></div>
+        <div class="lab-icon" id="dynamicLabIcon">
+          <i data-lucide="wind" style="width: 80px; height: 80px;"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fabrics Interactive Comparison System -->
+    <section style="margin-top: 80px;">
+      <div class="section-header">
+        <span class="section-tag">Fabric Comparison</span>
+        <h2 class="section-title">科技材質指標對比</h2>
+        <p class="section-subtitle">點擊不同材質，即可即時查看其專屬結構說明與各項運動機能數據指標。</p>
+      </div>
+
+      <div class="fabric-comparison">
+        <!-- Sidebar Selector -->
+        <div class="fabric-tab-list">
+          <button class="fabric-tab-btn active" data-fabric="aerodry">
+            <h3>AeroDry™</h3>
+            <span>瞬吸導濕機能布</span>
+          </button>
+          
+          <button class="fabric-tab-btn" data-fabric="iceknit">
+            <h3>IceKnit™</h3>
+            <span>冰感針織降溫布</span>
+          </button>
+          
+          <button class="fabric-tab-btn" data-fabric="shieldweave">
+            <h3>ShieldWeave™</h3>
+            <span>高強度防磨編織布</span>
+          </button>
+          
+          <button class="fabric-tab-btn" data-fabric="zerogravity">
+            <h3>ZeroGravity™</h3>
+            <span>極致羽量透氣布</span>
+          </button>
+        </div>
+
+        <!-- Details Content Display -->
+        <div class="fabric-showcase-content">
+          <div class="fabric-title-header">
+            <span class="fabric-tech-tag" id="detailSub">High Performance Moisture Control</span>
+            <h2 id="detailTitle" style="font-size: 2rem; margin-bottom: 8px;">AeroDry™ 瞬吸導濕機能布</h2>
+          </div>
+          
+          <p class="fabric-desc" id="detailDesc">採用專利十字斷面異形纖維，吸水速度比普通棉質高出三倍。多孔隙氣道編織法促使毛細現象極大化，能迅速將運動產生的熱量與汗水往外層傳遞，達到極佳的「瞬吸乾爽」效果。</p>
+          
+          <!-- Stat Bars -->
+          <div>
+            <div class="fabric-stat-row">
+              <div class="stat-header">
+                <span>吸濕排汗率 (Moisture Wicking)</span>
+                <span id="stat-val-0">95%</span>
+              </div>
+              <div class="stat-bar-outer">
+                <div class="stat-bar-inner" id="stat-bar-0" style="width: 95%;"></div>
+              </div>
+            </div>
+
+            <div class="fabric-stat-row">
+              <div class="stat-header">
+                <span>延展彈性度 (Stretchability)</span>
+                <span id="stat-val-1">85%</span>
+              </div>
+              <div class="stat-bar-outer">
+                <div class="stat-bar-inner" id="stat-bar-1" style="width: 85%;"></div>
+              </div>
+            </div>
+
+            <div class="fabric-stat-row">
+              <div class="stat-header">
+                <span>耐磨防刮性 (Durability)</span>
+                <span id="stat-val-2">75%</span>
+              </div>
+              <div class="stat-bar-outer">
+                <div class="stat-bar-inner" id="stat-bar-2" style="width: 75%;"></div>
+              </div>
+            </div>
+
+            <div class="fabric-stat-row">
+              <div class="stat-header">
+                <span>瞬間涼感值 (Cooling Factor)</span>
+                <span id="stat-val-3">70%</span>
+              </div>
+              <div class="stat-bar-outer">
+                <div class="stat-bar-inner" id="stat-bar-3" style="width: 70%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>KAIROS<span>.</span></h3>
+          <p>KAIROS ATHLETICS 專為團隊榮譽而生。以頂級科技材質與客製工藝，讓每個隊伍在場上自信展現不凡身姿。</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" size="18"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>服務項目</h4>
+          <ul class="footer-links-list">
+            <li><a href="custom.html">籃球客製球衣</a></li>
+            <li><a href="custom.html">排球客製球衣</a></li>
+            <li><a href="custom.html">棒球客製球衣</a></li>
+            <li><a href="products.html">團體T-Shirt訂製</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>幫助與說明</h4>
+          <ul class="footer-links-list">
+            <li><a href="order.html">訂購流程說明</a></li>
+            <li><a href="order.html#calculator">尺寸量測與計算</a></li>
+            <li><a href="fabrics.html">科技材質介紹</a></li>
+            <li><a href="order.html#faq">常見問題集</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>聯絡資訊</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" size="18"></i>
+            <span>100 台北市中正區忠孝西路一段80號12樓</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="clock" size="18"></i>
+            <span>週一 ～ 週五 10:00 - 19:00</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" size="18"></i>
+            <span>service@kairosathletics.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" size="18"></i>
+            <span>02-2345-6789</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>Copyright © 2026 KAIROS ATHLETICS. All rights reserved.</div>
+        <div>Design & Development by Antigravity AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Scroll header background change
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('global-header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+      mobileToggle.classList.toggle('active');
+    });
+
+    // Fabrics Data Structure
+    const fabricsData = {
+      aerodry: {
+        title: "AeroDry™ 瞬吸導濕機能布",
+        sub: "High Performance Moisture Control",
+        desc: "採用專利十字斷面異形纖維，吸水速度比普通棉質高出三倍。多孔隙氣道編織法促使毛細現象極大化，能迅速將運動產生的熱量與汗水往外層傳遞，達到極佳的「瞬吸乾爽」效果。",
+        icon: "wind",
+        stats: [95, 85, 75, 70]
+      },
+      iceknit: {
+        title: "IceKnit™ 冰感針織降溫布",
+        sub: "Instant Active Cooling Tech",
+        desc: "在紗線聚合階段嵌入親水性高分子冷礦石微粒。當肌膚接觸布料時，能產生瞬時熱量吸收效果，經公正單位測試合格瞬間涼感值 (Q-max) 達 0.24 以上，能顯著降低運動體表溫度 1.5 到 2 度。",
+        icon: "snowflake",
+        stats: [80, 90, 80, 98]
+      },
+      shieldweave: {
+        title: "ShieldWeave™ 高強度防磨編織布",
+        sub: "Ultra Durable Rip-Stop Fabric",
+        desc: "專為棒球球褲、美式足球等需要激烈滑壘衝撞的運動設計。結合高強力錦綸 (Nylon 66) 與獨特雙向彈性加固格紋，抗撕裂拉力提升 40%，有效防禦磨損，同時保留優良的伸展活動空間。",
+        icon: "shield",
+        stats: [65, 70, 98, 55]
+      },
+      zerogravity: {
+        title: "ZeroGravity™ 極致羽量透氣布",
+        sub: "Featherweight Breathing Knit",
+        desc: "每平方米布重僅為極輕的 90 克，宛如第二層肌膚般無重力貼合。利用微細網眼緹花組織編織，使空氣能快速雙向流通，帶給馬拉松、跑步、室內健身以及超高強度賽事中最無負擔的輕盈穿著體驗。",
+        icon: "zap",
+        stats: [98, 88, 65, 85]
+      }
+    };
+
+    // Tab switcher logic
+    const fabricBtns = document.querySelectorAll('.fabric-tab-btn');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailSub = document.getElementById('detailSub');
+    const detailDesc = document.getElementById('detailDesc');
+    const dynamicLabIcon = document.getElementById('dynamicLabIcon');
+
+    fabricBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        fabricBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const key = btn.getAttribute('data-fabric');
+        const data = fabricsData[key];
+
+        // Update Text
+        detailTitle.textContent = data.title;
+        detailSub.textContent = data.sub;
+        detailDesc.textContent = data.desc;
+
+        // Update Icon with Lucide re-creation
+        dynamicLabIcon.innerHTML = `<i data-lucide="${data.icon}" style="width: 80px; height: 80px;"></i>`;
+        lucide.createIcons();
+
+        // Update Stat bars (with a zero delay to reset width animation)
+        for (let i = 0; i < 4; i++) {
+          const bar = document.getElementById(`stat-bar-${i}`);
+          const valText = document.getElementById(`stat-val-${i}`);
+          bar.style.width = '0%';
+          valText.textContent = '0%';
+          
+          setTimeout(() => {
+            bar.style.width = data.stats[i] + '%';
+            valText.textContent = data.stats[i] + '%';
+          }, 50);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

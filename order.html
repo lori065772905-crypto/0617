@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KAIROS ATHLETICS 訂購說明與尺寸套量指南。利用智能尺寸計算機一鍵推薦您的球衣尺寸，並查看常見問題與樣衣申請流程。">
+  <title>訂購說明與尺寸量測 | KAIROS ATHLETICS</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Inline styles for vertical steps timeline */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 40px auto;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: var(--gradient-neon);
+      opacity: 0.3;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -33px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 3px solid var(--primary-neon);
+      box-shadow: 0 0 10px var(--primary-neon-glow);
+    }
+    .timeline-item:hover .timeline-dot {
+      border-color: var(--secondary-neon);
+      box-shadow: 0 0 15px var(--secondary-neon-glow);
+    }
+    .timeline-header {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-light);
+    }
+    .timeline-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Header -->
+  <header id="global-header">
+    <div class="container header-container">
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo.png" alt="KAIROS Logo" class="logo-img">
+        <span class="logo-text">KAIROS<span>.</span></span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">品牌首頁</a>
+        <a href="products.html" class="nav-link">團體商品</a>
+        <a href="custom.html" class="nav-link">客製球衣</a>
+        <a href="order.html" class="nav-link active">訂購與尺寸</a>
+        <a href="fabrics.html" class="nav-link">科技材質</a>
+      </nav>
+
+      <button class="header-cta" onclick="window.location.href='custom.html'">立即訂製</button>
+      
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+      <span class="section-tag">Guide & Sizing Engine</span>
+      <h1 class="section-title">訂購與尺寸套量指南</h1>
+      <p style="color: var(--text-muted);">輕鬆掌握團服訂製細節，利用我們開發的智能尺碼計算機，為團隊精準選碼。</p>
+    </div>
+
+    <!-- Sizing Calculator section -->
+    <section class="order-hero-grid" id="calculator">
+      <!-- Calculator form -->
+      <div class="calculator-card glass-card">
+        <h2 style="font-size: 1.5rem; margin-bottom: 24px; display: flex; align-items: center; gap: 10px;">
+          <i data-lucide="calculator" style="color: var(--primary-neon);"></i> 智能尺寸推薦
+        </h2>
+        
+        <div class="form-group">
+          <label for="heightInput">身形身高 (cm)</label>
+          <input type="number" id="heightInput" class="form-input" placeholder="例如：175" min="120" max="220">
+        </div>
+
+        <div class="form-group">
+          <label for="weightInput">身形體重 (kg)</label>
+          <input type="number" id="weightInput" class="form-input" placeholder="例如：70" min="30" max="150">
+        </div>
+
+        <div class="form-group">
+          <label>穿著偏好</label>
+          <div class="fit-radio-group">
+            <div class="fit-radio-btn">
+              <input type="radio" name="fitPref" id="fitTight" value="tight">
+              <label for="fitTight" class="fit-radio-label">合身</label>
+            </div>
+            <div class="fit-radio-btn">
+              <input type="radio" name="fitPref" id="fitNormal" value="normal" checked>
+              <label for="fitNormal" class="fit-radio-label">適中</label>
+            </div>
+            <div class="fit-radio-btn">
+              <input type="radio" name="fitPref" id="fitLoose" value="loose">
+              <label for="fitLoose" class="fit-radio-label">寬鬆</label>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" style="width: 100%;" onclick="calculateSize()">計算最佳推薦尺碼</button>
+
+        <div class="calc-result-box" id="calcResultBox">
+          <p style="color: var(--text-light); font-size: 0.95rem;">我們為您推薦的專屬球衣尺碼為</p>
+          <div class="calc-result-size" id="recommendedSize">-</div>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">*此推薦基於 KAIROS 專業運動剪裁標準，實際請參考尺寸表。</p>
+        </div>
+      </div>
+
+      <!-- Size Table display -->
+      <div class="glass-card">
+        <h2 style="font-size: 1.5rem; margin-bottom: 16px;">KAIROS 官方尺寸對照表</h2>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">以公分 (cm) 為單位，實物測量可能存在 $\pm 1.5\text{ cm}$ 正常公差範圍。</p>
+        
+        <div class="size-table-wrapper">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>尺碼</th>
+                <th>胸寬 (Chest)</th>
+                <th>衣長 (Length)</th>
+                <th>推薦身高 (cm)</th>
+                <th>推薦體重 (kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>S</td>
+                <td>48</td>
+                <td>68</td>
+                <td>155 - 165</td>
+                <td>50 - 60</td>
+              </tr>
+              <tr>
+                <td>M</td>
+                <td>51</td>
+                <td>71</td>
+                <td>165 - 172</td>
+                <td>60 - 70</td>
+              </tr>
+              <tr>
+                <td>L</td>
+                <td>54</td>
+                <td>74</td>
+                <td>172 - 178</td>
+                <td>70 - 80</td>
+              </tr>
+              <tr>
+                <td>XL</td>
+                <td>57</td>
+                <td>77</td>
+                <td>178 - 185</td>
+                <td>80 - 90</td>
+              </tr>
+              <tr>
+                <td>2XL</td>
+                <td>60</td>
+                <td>80</td>
+                <td>185 - 192</td>
+                <td>90 - 100</td>
+              </tr>
+              <tr>
+                <td>3XL</td>
+                <td>63</td>
+                <td>83</td>
+                <td>192 - 200</td>
+                <td>100+</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow timeline -->
+    <section style="margin-top: 80px;">
+      <div class="section-header">
+        <span class="section-tag">Workflow</span>
+        <h2 class="section-title">客製與套量流程說明</h2>
+        <p class="section-subtitle">每一步都經過細緻校驗，確保完美的設計落實於每件球衣上。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="timeline-header">步驟 01：在線配色配置與諮詢</h3>
+          <p class="timeline-desc">使用 [配色模擬器] (custom.html) 擬定您的初步構想，並透過 Line 或表單聯繫客服。我們將指派專屬設計顧問提供客製專屬諮詢。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="timeline-header">步驟 02：申請實體套量樣衣</h3>
+          <p class="timeline-desc">我們提供實體套量樣衣寄送服務（需繳納保證金，還回後全額退還）。球隊成員可親自穿著套量以確保挑選到最舒適、最契合身型的尺寸。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="timeline-header">步驟 03：合約簽署與打樣確認</h3>
+          <p class="timeline-desc">確認球員尺寸明細、球衣號碼與姓名後，設計師提供完整 3D 合成圖。確認無誤簽約並支付 50% 訂金，開始進入工廠打樣與量產程序。</p>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <h3 class="timeline-header">步驟 04：包裝出貨與尾款收取</h3>
+          <p class="timeline-desc">生產完成後，我們會進行嚴密檢核，並拍攝成品照片予您確認。支付剩餘 50% 尾款後即打包出貨。KAIROS 客製產品享有免費補單保障服務。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQs Accordion -->
+    <section style="margin-top: 80px;" id="faq">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">常見問題解答</h2>
+        <p class="section-subtitle">這裡解答了您在下單與訂做球服時可能遇到的大多數疑問。</p>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <div class="faq-trigger">
+            <span>訂單的最低起訂量是多少？</span>
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            KAIROS 專屬全昇華設計球衣最低起訂量為 20 件起。若為後續追加追加球員，我們提供無最低起訂限制的追單服務，讓球隊編制增減更加靈活。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-trigger">
+            <span>確認訂單後，大約需要多久能收到商品？</span>
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            在確認 3D 設計圖面與尺寸明細並支付訂金後，一般製作期大約需要 14 到 20 個工作天（不含國定假日）。若有急賽需求，請提前與我們諮詢特快急件方案。
+          </div>
+          
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-trigger">
+            <span>我們可以提供自己設計的標誌或贊助商圖案嗎？</span>
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            當然可以！請提供高解析度的向量圖檔（如 AI、EPS 或 PDF 格式）。若只有 JPEG 等點陣圖檔，我們的設計部也能協助重置繪製，唯部分複雜商標可能著收微額重繪費。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-trigger">
+            <span>球衣上的背號、球員名等可以單獨印製嗎？會額外加收費用嗎？</span>
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="faq-content">
+            由於我們採用的是高品質的「全昇華科技印花」，所有號碼、隊名、人名皆是直接染透在布料纖維裡。因此不論您增加多少字樣，皆為一口價，絕對不加收任何版費或額外印製費用。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>KAIROS<span>.</span></h3>
+          <p>KAIROS ATHLETICS 專為團隊榮譽而生。以頂級科技材質與客製工藝，讓每個隊伍在場上自信展現不凡身姿。</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram" size="18"></i></a>
+            <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter" size="18"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>服務項目</h4>
+          <ul class="footer-links-list">
+            <li><a href="custom.html">籃球客製球衣</a></li>
+            <li><a href="custom.html">排球客製球衣</a></li>
+            <li><a href="custom.html">棒球客製球衣</a></li>
+            <li><a href="products.html">團體T-Shirt訂製</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>幫助與說明</h4>
+          <ul class="footer-links-list">
+            <li><a href="order.html">訂購流程說明</a></li>
+            <li><a href="order.html#calculator">尺寸量測與計算</a></li>
+            <li><a href="fabrics.html">科技材質介紹</a></li>
+            <li><a href="order.html#faq">常見問題集</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>聯絡資訊</h4>
+          <div class="footer-contact-item">
+            <i data-lucide="map-pin" size="18"></i>
+            <span>100 台北市中正區忠孝西路一段80號12樓</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="clock" size="18"></i>
+            <span>週一 ～ 週五 10:00 - 19:00</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="mail" size="18"></i>
+            <span>service@kairosathletics.com</span>
+          </div>
+          <div class="footer-contact-item">
+            <i data-lucide="phone" size="18"></i>
+            <span>02-2345-6789</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div>Copyright © 2026 KAIROS ATHLETICS. All rights reserved.</div>
+        <div>Design & Development by Antigravity AI</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Scroll header background change
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('global-header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navMenu = document.getElementById('navMenu');
+    mobileToggle.addEventListener('click', () => {
+      navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+      mobileToggle.classList.toggle('active');
+    });
+
+    // FAQs Accordion toggle
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const trigger = item.querySelector('.faq-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => i.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // Size Calculator Logic
+    function calculateSize() {
+      const height = parseFloat(document.getElementById('heightInput').value);
+      const weight = parseFloat(document.getElementById('weightInput').value);
+      const fitPref = document.querySelector('input[name="fitPref"]:checked').value;
+      const resultBox = document.getElementById('calcResultBox');
+      const sizeSpan = document.getElementById('recommendedSize');
+
+      if (!height || !weight) {
+        alert("請輸入完整的身高與體重數值！");
+        return;
+      }
+
+      // Base size allocation logic based on Height and weight (BMI)
+      let baseSizeIndex = 2; // 0: XS, 1: S, 2: M, 3: L, 4: XL, 5: 2XL, 6: 3XL, 7: 4XL, 8: 5XL
+      const sizes = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
+
+      // Height logic
+      if (height < 155) baseSizeIndex = 0;
+      else if (height < 165) baseSizeIndex = 1;
+      else if (height < 172) baseSizeIndex = 2;
+      else if (height < 178) baseSizeIndex = 3;
+      else if (height < 185) baseSizeIndex = 4;
+      else if (height < 192) baseSizeIndex = 5;
+      else baseSizeIndex = 6;
+
+      // BMI/weight offset
+      const bmi = weight / ((height / 100) * (height / 100));
+      if (bmi > 25) {
+        baseSizeIndex += 1;
+      }
+      if (bmi > 30) {
+        baseSizeIndex += 1;
+      }
+
+      // Preference offset
+      if (fitPref === 'tight') {
+        baseSizeIndex -= 1;
+      } else if (fitPref === 'loose') {
+        baseSizeIndex += 1;
+      }
+
+      // Clamp size index limits
+      if (baseSizeIndex < 0) baseSizeIndex = 0;
+      if (baseSizeIndex >= sizes.length) baseSizeIndex = sizes.length - 1;
+
+      // Show result
+      sizeSpan.textContent = sizes[baseSizeIndex];
+      resultBox.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
